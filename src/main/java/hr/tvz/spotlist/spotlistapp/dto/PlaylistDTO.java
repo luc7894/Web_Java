@@ -16,8 +16,7 @@ public class PlaylistDTO {
     private String title;
     private String genre;
     private String mood;
-    private int songCount;
-    private Double averageRating;
+
 
 
 }

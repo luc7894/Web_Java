@@ -1,6 +1,7 @@
 package hr.tvz.spotlist.spotlistapp.repository;
 
 import hr.tvz.spotlist.spotlistapp.model.Playlist;
+import hr.tvz.spotlist.spotlistapp.model.PlaylistCommand;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
@@ -11,7 +12,7 @@ import java.util.Optional;
 
 
 @Repository
-public class MockPlaylistRepository implements PlaylistRepository {
+public abstract class MockPlaylistRepository implements PlaylistRepository {
 
 
     private final List<Playlist> playlists = new ArrayList<>(Arrays.asList(
@@ -69,5 +70,31 @@ public class MockPlaylistRepository implements PlaylistRepository {
         return playlists.stream()
                 .filter(p -> p.getGenre().equals(genre))
                 .findFirst();
+    }
+
+    //vjezba2lab
+
+    @Override
+    public Optional<Playlist> findByMood(String mood) {
+        return playlists.stream()
+                .filter(p -> p.getMood().equals(mood))
+                .findFirst();
+    }
+
+    //update liste
+
+    @Override
+    public Optional<Playlist> update(Long id, PlaylistCommand command) {
+        return playlists.stream()
+                .filter(p -> p.getId().equals(id))
+                .findFirst()
+                .map(p -> {
+                    p.setTitle(command.getTitle());
+                    p.setDescription(command.getDescription());
+                    p.setGenre(command.getGenre());
+                    p.setMood(command.getMood());
+                    p.setIsPublic(command.getIsPublic());
+                    return p;
+                });
     }
 }

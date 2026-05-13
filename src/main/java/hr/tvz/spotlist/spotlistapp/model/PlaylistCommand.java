@@ -14,19 +14,19 @@ import lombok.NoArgsConstructor;
 @Builder
 public class PlaylistCommand {
 
-    @NotBlank(message = "Naziv ne smije biti prazan")
+
     private String title;
 
-    @Size(max = 500, message = "Opis ne smije biti duži od 500 znakova")
+
     private String description;
 
-    @NotBlank(message = "Žanr ne smije biti prazan")
+
     private String genre;
 
-    @NotBlank(message = "Raspoloženje ne smije biti prazno")
+
     private String mood;
 
-    @NotNull(message = "isPublic ne smije biti null")
+
     private Boolean isPublic;
 
 
