@@ -18,4 +18,9 @@ public interface PlaylistRepository {
 
     Optional<Playlist> findByGenre(String genre);
 
+    //vjezba2lab
+
+    Optional<Playlist> findByMood(String mood);
+
+
 }

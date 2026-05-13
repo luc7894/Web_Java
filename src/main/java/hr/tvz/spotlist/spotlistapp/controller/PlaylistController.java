@@ -1,5 +1,8 @@
 package hr.tvz.spotlist.spotlistapp.controller;
 
+import hr.tvz.spotlist.spotlistapp.dto.PlaylistDescriptionDTO;
+import hr.tvz.spotlist.spotlistapp.dto.PlaylistMoodDTO;
+import hr.tvz.spotlist.spotlistapp.dto.PlaylistPrivacyDTO;
 import hr.tvz.spotlist.spotlistapp.model.Playlist;
 import hr.tvz.spotlist.spotlistapp.model.PlaylistCommand;
 import hr.tvz.spotlist.spotlistapp.service.PlaylistService;
@@ -87,7 +90,34 @@ public class PlaylistController {
 
     }
 
+    //vjezba2 labos post+bean
 
+
+
+    @PostMapping("/mood")
+    public ResponseEntity<Playlist> addPlaylist(@Valid @RequestBody PlaylistMoodDTO moodDTO) {
+        if (playlistService.duplicateCheckByTitle(moodDTO.getTitle())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+        Playlist added = playlistService.addMoodDTO(moodDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(added);
+    }
+
+    @PostMapping("/privacy")
+    public ResponseEntity<Playlist> addPlaylist(@Valid @RequestBody PlaylistPrivacyDTO privacyDTO) {
+        if (playlistService.duplicateCheckByTitle(privacyDTO.getTitle())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+        Playlist added = playlistService.addPrivacyDTO(privacyDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(added);
+    }
+
+    @PostMapping("/description")
+    public ResponseEntity<Playlist> addPlaylist(@Valid @RequestBody PlaylistDescriptionDTO descriptionDTO) {
+
+        Playlist added = playlistService.addDescriptionDTO(descriptionDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(added);
+    }
 
 
 }

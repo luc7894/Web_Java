@@ -1,5 +1,8 @@
 package hr.tvz.spotlist.spotlistapp.service;
 
+import hr.tvz.spotlist.spotlistapp.dto.PlaylistDescriptionDTO;
+import hr.tvz.spotlist.spotlistapp.dto.PlaylistMoodDTO;
+import hr.tvz.spotlist.spotlistapp.dto.PlaylistPrivacyDTO;
 import hr.tvz.spotlist.spotlistapp.model.Playlist;
 import hr.tvz.spotlist.spotlistapp.model.PlaylistCommand;
 
@@ -18,4 +21,13 @@ public interface PlaylistService {
     Playlist add(PlaylistCommand command);
     boolean deleteByTitle(String title);
     Optional<Playlist> findByGenre(String genre);
+
+
+    //vj2lab
+    Playlist addMoodDTO(PlaylistMoodDTO dto);
+
+    Playlist addPrivacyDTO(PlaylistPrivacyDTO dto);
+    Playlist addDescriptionDTO(PlaylistDescriptionDTO dto);
+
+
 }

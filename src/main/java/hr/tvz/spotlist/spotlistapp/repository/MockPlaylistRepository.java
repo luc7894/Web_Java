@@ -70,4 +70,13 @@ public class MockPlaylistRepository implements PlaylistRepository {
                 .filter(p -> p.getGenre().equals(genre))
                 .findFirst();
     }
+
+    //vjezba2lab
+
+    @Override
+    public Optional<Playlist> findByMood(String mood) {
+        return playlists.stream()
+                .filter(p -> p.getMood().equals(mood))
+                .findFirst();
+    }
 }

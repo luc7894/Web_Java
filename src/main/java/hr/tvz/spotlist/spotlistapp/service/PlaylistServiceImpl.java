@@ -1,9 +1,11 @@
 package hr.tvz.spotlist.spotlistapp.service;
 
+import hr.tvz.spotlist.spotlistapp.dto.PlaylistDescriptionDTO;
+import hr.tvz.spotlist.spotlistapp.dto.PlaylistMoodDTO;
+import hr.tvz.spotlist.spotlistapp.dto.PlaylistPrivacyDTO;
 import hr.tvz.spotlist.spotlistapp.model.Playlist;
 import hr.tvz.spotlist.spotlistapp.model.PlaylistCommand;
 import hr.tvz.spotlist.spotlistapp.repository.PlaylistRepository;
-import hr.tvz.spotlist.spotlistapp.service.PlaylistService;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -74,4 +76,42 @@ public class PlaylistServiceImpl implements PlaylistService {
     public Optional<Playlist> findByGenre(String genre) {
         return playlistRepository.findByGenre(genre);
     }
+
+    //lab2
+
+    @Override
+    public Playlist addMoodDTO(PlaylistMoodDTO dto) {
+        Playlist playlist = Playlist.builder()
+                .id((long) (playlistRepository.findAll().size() + 1))
+                .title(dto.getTitle())
+                .mood(dto.getMood())
+                .description(dto.getDescription())
+                .createdAt(LocalDateTime.now())
+                .build();
+        return playlistRepository.add(playlist);
+    }
+
+    @Override
+    public Playlist addPrivacyDTO(PlaylistPrivacyDTO dto) {
+        Playlist playlist = Playlist.builder()
+                .id((long) (playlistRepository.findAll().size() + 1))
+                .title(dto.getTitle())
+                .isPublic(dto.getIsPublic())
+                .createdAt(LocalDateTime.now())
+                .build();
+        return playlistRepository.add(playlist);
+    }
+
+    @Override
+    public Playlist addDescriptionDTO(PlaylistDescriptionDTO dto) {
+        Playlist playlist = Playlist.builder()
+                .id((long) (playlistRepository.findAll().size() + 1))
+                .mood(dto.getMood())
+                .description(dto.getDescription())
+                .createdAt(LocalDateTime.now())
+                .build();
+        return playlistRepository.add(playlist);
+    }
+
+
 }
