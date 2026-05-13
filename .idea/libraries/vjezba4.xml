@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="vjezba4">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/vjezba4/spotlistapp-frontend.zip!/" />
+      <root url="jar://$PROJECT_DIR$/vjezba4/playlist.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
